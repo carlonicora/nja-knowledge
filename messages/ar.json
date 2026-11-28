@@ -1,0 +1,675 @@
+{
+  "features": {
+    "content": {
+      "status": {
+        "cluster": "المجموعة",
+        "proposed": "مقترَح",
+        "knowledge": "المعرفة"
+      },
+      "actions": {
+        "propose": "اقتراحه معرفةً",
+        "approve": "اعتماده معرفةً",
+        "reject": "إعادته إلى المجموعة"
+      },
+      "errors": {
+        "propose": "تعذّر اقتراح المحتوى",
+        "approve": "تعذّر اعتماد المحتوى",
+        "reject": "تعذّرت إعادة المحتوى"
+      },
+      "import": {
+        "title": "استيراد من ملف",
+        "description": "PDF أو Word أو نص عادي أو Markdown. يُضاف النص إلى المحرِّر أعلاه.",
+        "click_drag": "انقر أو اسحب ملفًا لاستيراده",
+        "error": "تعذّر استيراد الملف"
+      }
+    },
+    "translations": {
+      "title": "الترجمات",
+      "save": "حفظ الترجمة",
+      "saved": "تم حفظ الترجمة",
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم المترجَم"
+        },
+        "description": {
+          "label": "الوصف",
+          "placeholder": "أدخل الوصف المترجَم"
+        },
+        "content": {
+          "label": "المحتوى",
+          "placeholder": "أدخل المحتوى المترجَم"
+        },
+        "abstract": {
+          "label": "الملخص",
+          "placeholder": "أدخل الملخص المترجَم"
+        },
+        "tldr": {
+          "label": "الخلاصة",
+          "placeholder": "أدخل الخلاصة المترجَمة"
+        }
+      }
+    },
+    "document": {
+      "actions": {
+        "download": "تنزيل"
+      },
+      "errors": {
+        "download": "تعذّر إنشاء رابط التنزيل",
+        "no_company": "لم تُحدَّد أي شركة",
+        "no_file": "اختر ملفًا لرفعه"
+      },
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل اسم المستند",
+          "error": "الاسم مطلوب"
+        },
+        "folder": {
+          "label": "المجلد",
+          "placeholder": "أدخل مسار المجلد"
+        },
+        "author": {
+          "label": "المؤلف"
+        },
+        "relevance": {
+          "label": "الصلة"
+        },
+        "item": {
+          "error": "يُرجى اختيار عنصر"
+        },
+        "url": {
+          "label": "فتح المستند",
+          "placeholder": "أدخل الرابط",
+          "error": "الرابط مطلوب"
+        },
+        "abstract": {
+          "label": "الملخص",
+          "placeholder": "أدخل الملخص",
+          "error": "الملخص مطلوب"
+        },
+        "tldr": {
+          "label": "الخلاصة",
+          "placeholder": "أدخل الخلاصة",
+          "error": "الخلاصة مطلوبة"
+        },
+        "aiStatus": {
+          "label": "حالة الذكاء الاصطناعي",
+          "placeholder": "أدخل حالة الذكاء الاصطناعي",
+          "error": "حالة الذكاء الاصطناعي مطلوبة"
+        },
+        "language": {
+          "label": "اللغة",
+          "placeholder": "أدخل اللغة",
+          "error": "اللغة مطلوبة"
+        },
+        "status": {
+          "label": "الحالة",
+          "placeholder": "أدخل الحالة",
+          "error": "الحالة مطلوبة"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        },
+        "abstractTranslation": {
+          "label": "ترجمة الملخص",
+          "placeholder": "أدخل ترجمة الملخص",
+          "error": "ترجمة الملخص مطلوبة"
+        },
+        "tldrTranslation": {
+          "label": "ترجمة الخلاصة",
+          "placeholder": "أدخل ترجمة الخلاصة",
+          "error": "ترجمة الخلاصة مطلوبة"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل"
+      },
+      "click_drag": "انقر أو اسحب ملفًا لرفعه",
+      "re_upload": "أفلِت ملفًا جديدًا ليحل محل الملف الحالي",
+      "tabs": {
+        "preview": "معاينة",
+        "single": "رفع مفرد",
+        "multiple": "رفع جماعي"
+      },
+      "upload": {
+        "uploading": "جارٍ الرفع...",
+        "progress": "تم رفع {uploaded} من {total}",
+        "failed_uploads": "عمليات رفع فاشلة",
+        "files_selected": "تم اختيار {count} ملف",
+        "drop_hint": "انقر أو اسحب الملفات لرفعها"
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "مجتمع الخبرة",
+          "placeholder": "اختر مجتمع الخبرة",
+          "error": "مجتمع الخبرة مطلوب",
+          "list": "مجتمعات الخبرة"
+        },
+        "taxonomy": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف",
+          "error": "التصنيف مطلوب",
+          "list": "التصنيفات"
+        },
+        "author": {
+          "label": "المؤلف",
+          "placeholder": "اختر المؤلف",
+          "error": "المؤلف مطلوب",
+          "list": "المستخدمون"
+        },
+        "user": {
+          "label": "المستخدم",
+          "placeholder": "اختر المستخدم",
+          "error": "المستخدم مطلوب",
+          "list": "المستخدمون"
+        }
+      }
+    },
+    "cluster": {
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "description": {
+          "label": "الوصف",
+          "placeholder": "أدخل الوصف",
+          "error": "الوصف مطلوب"
+        },
+        "isGlobal": {
+          "label": "عام",
+          "placeholder": "حدِّد ما إذا كان عامًا",
+          "error": "حقل \"عام\" مطلوب"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "المجموعة الأصل",
+          "placeholder": "اختر المجموعة الأصل",
+          "error": "المجموعة الأصل مطلوبة",
+          "list": "المجموعات"
+        },
+        "cluster": {
+          "label": "المجموعة",
+          "placeholder": "اختر المجموعة",
+          "error": "المجموعة مطلوبة",
+          "list": "المجموعات"
+        },
+        "user": {
+          "label": "المستخدم",
+          "placeholder": "اختر المستخدم",
+          "error": "المستخدم مطلوب",
+          "list": "المستخدمون"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل",
+        "members": "الأعضاء",
+        "managers": "المديرون",
+        "requests": "طلبات الوصول",
+        "directory": "كل المجموعات"
+      },
+      "access": {
+        "request": "طلب الوصول",
+        "pending": "تم طلب الوصول",
+        "withdraw": "سحب الطلب",
+        "request_error": "تعذّر طلب الوصول",
+        "withdraw_error": "تعذّر سحب الطلب",
+        "approve_error": "تعذّر قبول الطلب",
+        "reject_error": "تعذّر رفض الطلب",
+        "remove_error": "تعذّرت إزالة الشخص",
+        "add_user": "إضافة عضو",
+        "add_manager": "إضافة مدير",
+        "add_user_failed": "تعذّرت إضافة الشخص"
+      }
+    },
+    "communityofexpertise": {
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "description": {
+          "label": "الوصف",
+          "placeholder": "أدخل الوصف",
+          "error": "الوصف مطلوب"
+        },
+        "image": {
+          "label": "الصورة",
+          "placeholder": "أدخل الصورة",
+          "error": "الصورة مطلوبة"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "مجتمع الخبرة الأصل",
+          "placeholder": "اختر مجتمع الخبرة الأصل",
+          "error": "مجتمع الخبرة الأصل مطلوب",
+          "list": "مجتمعات الخبرة"
+        },
+        "cluster": {
+          "label": "المجموعة",
+          "placeholder": "اختر المجموعة",
+          "error": "المجموعة مطلوبة",
+          "list": "المجموعات"
+        },
+        "communityofexpertise": {
+          "label": "مجتمع الخبرة",
+          "placeholder": "اختر مجتمع الخبرة",
+          "error": "مجتمع الخبرة مطلوب",
+          "list": "مجتمعات الخبرة"
+        },
+        "user": {
+          "label": "المستخدم",
+          "placeholder": "اختر المستخدم",
+          "error": "المستخدم مطلوب",
+          "list": "المستخدمون"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل",
+        "members": "الأعضاء",
+        "managers": "المديرون",
+        "requests": "طلبات الوصول",
+        "directory": "كل مجتمعات الخبرة"
+      },
+      "access": {
+        "request": "طلب الوصول",
+        "pending": "تم طلب الوصول",
+        "withdraw": "سحب الطلب",
+        "request_error": "تعذّر طلب الوصول",
+        "withdraw_error": "تعذّر سحب الطلب",
+        "approve_error": "تعذّر قبول الطلب",
+        "reject_error": "تعذّر رفض الطلب",
+        "remove_error": "تعذّرت إزالة العضو"
+      },
+      "actions": {
+        "add_user": "إضافة عضو"
+      },
+      "roles": {
+        "label": "الدور",
+        "values": {
+          "sponsor": "راعٍ",
+          "leader": "قائد",
+          "core_member": "عضو أساسي",
+          "expert": "خبير",
+          "member": "عضو"
+        },
+        "errors": {
+          "update_failed": "تعذّر تغيير الدور",
+          "add_user_failed": "تعذّرت إضافة العضو"
+        }
+      }
+    },
+    "taxonomy": {
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "description": {
+          "label": "الوصف",
+          "placeholder": "أدخل الوصف",
+          "error": "الوصف مطلوب"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "التصنيف الأصل",
+          "placeholder": "اختر التصنيف الأصل",
+          "error": "التصنيف الأصل مطلوب",
+          "list": "التصنيفات"
+        },
+        "taxonomy": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف",
+          "error": "التصنيف مطلوب",
+          "list": "التصنيفات"
+        },
+        "communityofexpertise": {
+          "label": "مجتمع الخبرة",
+          "placeholder": "اختر مجتمع الخبرة",
+          "error": "مجتمع الخبرة مطلوب",
+          "list": "مجتمعات الخبرة"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل"
+      }
+    },
+    "skill": {
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "description": {
+          "label": "الوصف",
+          "placeholder": "أدخل الوصف",
+          "error": "الوصف مطلوب"
+        },
+        "image": {
+          "label": "الصورة",
+          "placeholder": "أدخل الصورة",
+          "error": "الصورة مطلوبة"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        }
+      },
+      "relationships": {
+        "taxonomy": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف",
+          "error": "التصنيف مطلوب",
+          "list": "التصنيفات"
+        },
+        "user": {
+          "label": "المستخدم",
+          "placeholder": "اختر المستخدم",
+          "error": "المستخدم مطلوب",
+          "list": "المستخدمون"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل",
+        "holders": "أصحاب هذه المهارة"
+      },
+      "actions": {
+        "claim": "المطالبة بهذه المهارة",
+        "claim_skill_title": "المطالبة بهذه المهارة",
+        "claim_skill_description": "أخبر زملاءك بمدى إتقانك لـ {name}.",
+        "claim_error": "تعذّرت المطالبة بالمهارة",
+        "add_user": "إضافة شخص"
+      },
+      "proficiency": {
+        "label": "مستوى الإتقان",
+        "values": {
+          "aware": "مُلِمّ",
+          "skilled": "ماهر",
+          "expert": "خبير",
+          "master": "متمكِّن"
+        },
+        "errors": {
+          "update_failed": "تعذّر تغيير مستوى الإتقان",
+          "add_user_failed": "تعذّرت إضافة الشخص",
+          "remove_failed": "تعذّرت إزالة الشخص"
+        }
+      }
+    },
+    "accessrequest": {
+      "title": "طلبات الوصول",
+      "actions": {
+        "approve": "موافقة",
+        "reject": "رفض"
+      },
+      "fields": {
+        "user": {
+          "label": "الشخص"
+        },
+        "target": {
+          "label": "طلب الوصول إلى"
+        },
+        "type": {
+          "label": "النوع"
+        },
+        "requestedAt": {
+          "label": "تاريخ الطلب"
+        }
+      },
+      "errors": {
+        "approve": "تعذّر قبول الطلب",
+        "reject": "تعذّر رفض الطلب"
+      }
+    },
+    "article": {
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "content": {
+          "label": "المحتوى",
+          "placeholder": "أدخل المحتوى",
+          "error": "المحتوى مطلوب"
+        },
+        "abstract": {
+          "label": "الملخص",
+          "placeholder": "أدخل الملخص",
+          "error": "الملخص مطلوب"
+        },
+        "tldr": {
+          "label": "الخلاصة",
+          "placeholder": "أدخل الخلاصة",
+          "error": "الخلاصة مطلوبة"
+        },
+        "aiStatus": {
+          "label": "حالة الذكاء الاصطناعي",
+          "placeholder": "أدخل حالة الذكاء الاصطناعي",
+          "error": "حالة الذكاء الاصطناعي مطلوبة"
+        },
+        "language": {
+          "label": "اللغة",
+          "placeholder": "أدخل اللغة",
+          "error": "اللغة مطلوبة"
+        },
+        "status": {
+          "label": "الحالة",
+          "placeholder": "أدخل الحالة",
+          "error": "الحالة مطلوبة"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        },
+        "abstractTranslation": {
+          "label": "ترجمة الملخص",
+          "placeholder": "أدخل ترجمة الملخص",
+          "error": "ترجمة الملخص مطلوبة"
+        },
+        "tldrTranslation": {
+          "label": "ترجمة الخلاصة",
+          "placeholder": "أدخل ترجمة الخلاصة",
+          "error": "ترجمة الخلاصة مطلوبة"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "مجتمع الخبرة",
+          "placeholder": "اختر مجتمع الخبرة",
+          "error": "مجتمع الخبرة مطلوب",
+          "list": "مجتمعات الخبرة"
+        },
+        "taxonomy": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف",
+          "error": "التصنيف مطلوب",
+          "list": "التصنيفات"
+        },
+        "author": {
+          "label": "المؤلف",
+          "placeholder": "اختر المؤلف",
+          "error": "المؤلف مطلوب",
+          "list": "المستخدمون"
+        },
+        "user": {
+          "label": "المستخدم",
+          "placeholder": "اختر المستخدم",
+          "error": "المستخدم مطلوب",
+          "list": "المستخدمون"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل"
+      }
+    },
+    "discussion": {
+      "actions": {
+        "generate_article": "توليد مقال"
+      },
+      "errors": {
+        "generate_article": "تعذّر توليد المقال"
+      },
+      "fields": {
+        "name": {
+          "label": "الاسم",
+          "placeholder": "أدخل الاسم",
+          "error": "الاسم مطلوب"
+        },
+        "content": {
+          "label": "المحتوى",
+          "placeholder": "أدخل المحتوى",
+          "error": "المحتوى مطلوب"
+        },
+        "abstract": {
+          "label": "الملخص",
+          "placeholder": "أدخل الملخص",
+          "error": "الملخص مطلوب"
+        },
+        "tldr": {
+          "label": "الخلاصة",
+          "placeholder": "أدخل الخلاصة",
+          "error": "الخلاصة مطلوبة"
+        },
+        "aiStatus": {
+          "label": "حالة الذكاء الاصطناعي",
+          "placeholder": "أدخل حالة الذكاء الاصطناعي",
+          "error": "حالة الذكاء الاصطناعي مطلوبة"
+        },
+        "language": {
+          "label": "اللغة",
+          "placeholder": "أدخل اللغة",
+          "error": "اللغة مطلوبة"
+        },
+        "status": {
+          "label": "الحالة",
+          "placeholder": "أدخل الحالة",
+          "error": "الحالة مطلوبة"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        },
+        "abstractTranslation": {
+          "label": "ترجمة الملخص",
+          "placeholder": "أدخل ترجمة الملخص",
+          "error": "ترجمة الملخص مطلوبة"
+        },
+        "tldrTranslation": {
+          "label": "ترجمة الخلاصة",
+          "placeholder": "أدخل ترجمة الخلاصة",
+          "error": "ترجمة الخلاصة مطلوبة"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "مجتمع الخبرة",
+          "placeholder": "اختر مجتمع الخبرة",
+          "error": "مجتمع الخبرة مطلوب",
+          "list": "مجتمعات الخبرة"
+        },
+        "taxonomy": {
+          "label": "التصنيف",
+          "placeholder": "اختر التصنيف",
+          "error": "التصنيف مطلوب",
+          "list": "التصنيفات"
+        },
+        "author": {
+          "label": "المؤلف",
+          "placeholder": "اختر المؤلف",
+          "error": "المؤلف مطلوب",
+          "list": "المستخدمون"
+        },
+        "article": {
+          "label": "المقال",
+          "placeholder": "اختر المقال",
+          "error": "المقال مطلوب",
+          "list": "المقالات"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل"
+      }
+    },
+    "discussionreply": {
+      "add_reply": "أضِف ردًا",
+      "empty": "لا توجد ردود بعد",
+      "approved": "إجابة معتمدة",
+      "confirm_delete": "سيُزال هذا الرد للجميع. هل تريد المتابعة؟",
+      "unknown_author": "مؤلف غير معروف",
+      "actions": {
+        "submit": "نشر الرد",
+        "approve": "تحديده كإجابة",
+        "delete": "حذف الرد"
+      },
+      "errors": {
+        "create": "تعذّر نشر الرد",
+        "approve": "تعذّر اعتماد الرد",
+        "delete": "تعذّر حذف الرد"
+      },
+      "fields": {
+        "content": {
+          "label": "المحتوى",
+          "placeholder": "أدخل المحتوى",
+          "error": "المحتوى مطلوب"
+        },
+        "translation": {
+          "label": "الترجمة",
+          "placeholder": "أدخل الترجمة",
+          "error": "الترجمة مطلوبة"
+        }
+      },
+      "relationships": {
+        "discussion": {
+          "label": "النقاش",
+          "placeholder": "اختر النقاش",
+          "error": "النقاش مطلوب",
+          "list": "النقاشات",
+          "fields": {
+            "approvedReply": {
+              "label": "الرد المعتمد",
+              "placeholder": "أدخل الرد المعتمد",
+              "error": "الرد المعتمد مطلوب"
+            }
+          }
+        },
+        "author": {
+          "label": "المؤلف",
+          "placeholder": "اختر المؤلف",
+          "error": "المؤلف مطلوب",
+          "list": "المستخدمون"
+        }
+      },
+      "sections": {
+        "details": "التفاصيل"
+      }
+    }
+  }
+}

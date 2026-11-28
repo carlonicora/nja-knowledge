@@ -1,0 +1,675 @@
+{
+  "features": {
+    "content": {
+      "status": {
+        "cluster": "Cluster",
+        "proposed": "Proposed",
+        "knowledge": "Knowledge"
+      },
+      "actions": {
+        "propose": "Propose as knowledge",
+        "approve": "Approve as knowledge",
+        "reject": "Send back to cluster"
+      },
+      "errors": {
+        "propose": "The content could not be proposed",
+        "approve": "The content could not be approved",
+        "reject": "The content could not be sent back"
+      },
+      "import": {
+        "title": "Import from a file",
+        "description": "PDF, Word, plain text or Markdown. The text is added to the editor above.",
+        "click_drag": "Click or drag a file to import",
+        "error": "The file could not be imported"
+      }
+    },
+    "translations": {
+      "title": "Translations",
+      "save": "Save translation",
+      "saved": "Translation saved",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter the translated name"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter the translated description"
+        },
+        "content": {
+          "label": "Content",
+          "placeholder": "Enter the translated content"
+        },
+        "abstract": {
+          "label": "Abstract",
+          "placeholder": "Enter the translated abstract"
+        },
+        "tldr": {
+          "label": "TL;DR",
+          "placeholder": "Enter the translated TL;DR"
+        }
+      }
+    },
+    "document": {
+      "actions": {
+        "download": "Download"
+      },
+      "errors": {
+        "download": "The download link could not be created",
+        "no_company": "No company is selected",
+        "no_file": "Choose a file to upload"
+      },
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter document name",
+          "error": "Name is required"
+        },
+        "folder": {
+          "label": "Folder",
+          "placeholder": "Enter folder path"
+        },
+        "author": {
+          "label": "Author"
+        },
+        "relevance": {
+          "label": "Relevance"
+        },
+        "item": {
+          "error": "Please select an item"
+        },
+        "url": {
+          "label": "Open Document",
+          "placeholder": "Enter url",
+          "error": "Url is required"
+        },
+        "abstract": {
+          "label": "Abstract",
+          "placeholder": "Enter abstract",
+          "error": "Abstract is required"
+        },
+        "tldr": {
+          "label": "Tldr",
+          "placeholder": "Enter tldr",
+          "error": "Tldr is required"
+        },
+        "aiStatus": {
+          "label": "Ai Status",
+          "placeholder": "Enter ai status",
+          "error": "Ai Status is required"
+        },
+        "language": {
+          "label": "Language",
+          "placeholder": "Enter language",
+          "error": "Language is required"
+        },
+        "status": {
+          "label": "Status",
+          "placeholder": "Enter status",
+          "error": "Status is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        },
+        "abstractTranslation": {
+          "label": "Abstract Translation",
+          "placeholder": "Enter abstract translation",
+          "error": "Abstract Translation is required"
+        },
+        "tldrTranslation": {
+          "label": "Tldr Translation",
+          "placeholder": "Enter tldr translation",
+          "error": "Tldr Translation is required"
+        }
+      },
+      "sections": {
+        "details": "Details"
+      },
+      "click_drag": "Click or drag a file to upload",
+      "re_upload": "Drop a new file to replace the current one",
+      "tabs": {
+        "preview": "Preview",
+        "single": "Single Upload",
+        "multiple": "Bulk Upload"
+      },
+      "upload": {
+        "uploading": "Uploading...",
+        "progress": "Uploaded {uploaded} of {total}",
+        "failed_uploads": "Failed uploads",
+        "files_selected": "{count} files selected",
+        "drop_hint": "Click or drag files to upload"
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Community Of Expertise",
+          "placeholder": "Select community of expertise",
+          "error": "Community Of Expertise is required",
+          "list": "Community Of Expertises"
+        },
+        "taxonomy": {
+          "label": "Taxonomy",
+          "placeholder": "Select taxonomy",
+          "error": "Taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Author",
+          "placeholder": "Select author",
+          "error": "Author is required",
+          "list": "Users"
+        },
+        "user": {
+          "label": "User",
+          "placeholder": "Select user",
+          "error": "User is required",
+          "list": "Users"
+        }
+      }
+    },
+    "cluster": {
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter description",
+          "error": "Description is required"
+        },
+        "isGlobal": {
+          "label": "Is Global",
+          "placeholder": "Enter is global",
+          "error": "Is Global is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Parent cluster",
+          "placeholder": "Select the parent cluster",
+          "error": "Parent cluster is required",
+          "list": "Clusters"
+        },
+        "cluster": {
+          "label": "Cluster",
+          "placeholder": "Select cluster",
+          "error": "Cluster is required",
+          "list": "Clusters"
+        },
+        "user": {
+          "label": "User",
+          "placeholder": "Select user",
+          "error": "User is required",
+          "list": "Users"
+        }
+      },
+      "sections": {
+        "details": "Details",
+        "members": "Members",
+        "managers": "Managers",
+        "requests": "Access requests",
+        "directory": "All clusters"
+      },
+      "access": {
+        "request": "Request access",
+        "pending": "Access requested",
+        "withdraw": "Withdraw request",
+        "request_error": "Could not request access",
+        "withdraw_error": "Could not withdraw the request",
+        "approve_error": "Could not approve the request",
+        "reject_error": "Could not reject the request",
+        "remove_error": "Could not remove the person",
+        "add_user": "Add member",
+        "add_manager": "Add manager",
+        "add_user_failed": "Could not add the person"
+      }
+    },
+    "communityofexpertise": {
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter description",
+          "error": "Description is required"
+        },
+        "image": {
+          "label": "Image",
+          "placeholder": "Enter image",
+          "error": "Image is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Parent community of expertise",
+          "placeholder": "Select the parent community of expertise",
+          "error": "Parent community of expertise is required",
+          "list": "Communities of expertise"
+        },
+        "cluster": {
+          "label": "Cluster",
+          "placeholder": "Select cluster",
+          "error": "Cluster is required",
+          "list": "Clusters"
+        },
+        "communityofexpertise": {
+          "label": "Community Of Expertise",
+          "placeholder": "Select community of expertise",
+          "error": "Community Of Expertise is required",
+          "list": "Community Of Expertises"
+        },
+        "user": {
+          "label": "User",
+          "placeholder": "Select user",
+          "error": "User is required",
+          "list": "Users"
+        }
+      },
+      "sections": {
+        "details": "Details",
+        "members": "Members",
+        "managers": "Managers",
+        "requests": "Access requests",
+        "directory": "All communities of expertise"
+      },
+      "access": {
+        "request": "Request access",
+        "pending": "Access requested",
+        "withdraw": "Withdraw request",
+        "request_error": "Could not request access",
+        "withdraw_error": "Could not withdraw the request",
+        "approve_error": "Could not approve the request",
+        "reject_error": "Could not reject the request",
+        "remove_error": "Could not remove the member"
+      },
+      "actions": {
+        "add_user": "Add member"
+      },
+      "roles": {
+        "label": "Role",
+        "values": {
+          "sponsor": "Sponsor",
+          "leader": "Leader",
+          "core_member": "Core member",
+          "expert": "Expert",
+          "member": "Member"
+        },
+        "errors": {
+          "update_failed": "Could not change the role",
+          "add_user_failed": "Could not add the member"
+        }
+      }
+    },
+    "taxonomy": {
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter description",
+          "error": "Description is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Parent taxonomy",
+          "placeholder": "Select the parent taxonomy",
+          "error": "Parent taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "taxonomy": {
+          "label": "Taxonomy",
+          "placeholder": "Select taxonomy",
+          "error": "Taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "communityofexpertise": {
+          "label": "Community Of Expertise",
+          "placeholder": "Select community of expertise",
+          "error": "Community Of Expertise is required",
+          "list": "Community Of Expertises"
+        }
+      },
+      "sections": {
+        "details": "Details"
+      }
+    },
+    "skill": {
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter description",
+          "error": "Description is required"
+        },
+        "image": {
+          "label": "Image",
+          "placeholder": "Enter image",
+          "error": "Image is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        }
+      },
+      "relationships": {
+        "taxonomy": {
+          "label": "Taxonomy",
+          "placeholder": "Select taxonomy",
+          "error": "Taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "user": {
+          "label": "User",
+          "placeholder": "Select user",
+          "error": "User is required",
+          "list": "Users"
+        }
+      },
+      "sections": {
+        "details": "Details",
+        "holders": "People with this skill"
+      },
+      "actions": {
+        "claim": "Claim this skill",
+        "claim_skill_title": "Claim this skill",
+        "claim_skill_description": "Tell your colleagues how well you know {name}.",
+        "claim_error": "Could not claim the skill",
+        "add_user": "Add person"
+      },
+      "proficiency": {
+        "label": "Proficiency",
+        "values": {
+          "aware": "Aware",
+          "skilled": "Skilled",
+          "expert": "Expert",
+          "master": "Master"
+        },
+        "errors": {
+          "update_failed": "Could not change the proficiency",
+          "add_user_failed": "Could not add the person",
+          "remove_failed": "Could not remove the person"
+        }
+      }
+    },
+    "accessrequest": {
+      "title": "Access requests",
+      "actions": {
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "fields": {
+        "user": {
+          "label": "Person"
+        },
+        "target": {
+          "label": "Requested access to"
+        },
+        "type": {
+          "label": "Type"
+        },
+        "requestedAt": {
+          "label": "Requested on"
+        }
+      },
+      "errors": {
+        "approve": "Could not approve the request",
+        "reject": "Could not reject the request"
+      }
+    },
+    "article": {
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "content": {
+          "label": "Content",
+          "placeholder": "Enter content",
+          "error": "Content is required"
+        },
+        "abstract": {
+          "label": "Abstract",
+          "placeholder": "Enter abstract",
+          "error": "Abstract is required"
+        },
+        "tldr": {
+          "label": "Tldr",
+          "placeholder": "Enter tldr",
+          "error": "Tldr is required"
+        },
+        "aiStatus": {
+          "label": "Ai Status",
+          "placeholder": "Enter ai status",
+          "error": "Ai Status is required"
+        },
+        "language": {
+          "label": "Language",
+          "placeholder": "Enter language",
+          "error": "Language is required"
+        },
+        "status": {
+          "label": "Status",
+          "placeholder": "Enter status",
+          "error": "Status is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        },
+        "abstractTranslation": {
+          "label": "Abstract Translation",
+          "placeholder": "Enter abstract translation",
+          "error": "Abstract Translation is required"
+        },
+        "tldrTranslation": {
+          "label": "Tldr Translation",
+          "placeholder": "Enter tldr translation",
+          "error": "Tldr Translation is required"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Community Of Expertise",
+          "placeholder": "Select community of expertise",
+          "error": "Community Of Expertise is required",
+          "list": "Community Of Expertises"
+        },
+        "taxonomy": {
+          "label": "Taxonomy",
+          "placeholder": "Select taxonomy",
+          "error": "Taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Author",
+          "placeholder": "Select author",
+          "error": "Author is required",
+          "list": "Users"
+        },
+        "user": {
+          "label": "User",
+          "placeholder": "Select user",
+          "error": "User is required",
+          "list": "Users"
+        }
+      },
+      "sections": {
+        "details": "Details"
+      }
+    },
+    "discussion": {
+      "actions": {
+        "generate_article": "Generate article"
+      },
+      "errors": {
+        "generate_article": "The article could not be generated"
+      },
+      "fields": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter name",
+          "error": "Name is required"
+        },
+        "content": {
+          "label": "Content",
+          "placeholder": "Enter content",
+          "error": "Content is required"
+        },
+        "abstract": {
+          "label": "Abstract",
+          "placeholder": "Enter abstract",
+          "error": "Abstract is required"
+        },
+        "tldr": {
+          "label": "Tldr",
+          "placeholder": "Enter tldr",
+          "error": "Tldr is required"
+        },
+        "aiStatus": {
+          "label": "Ai Status",
+          "placeholder": "Enter ai status",
+          "error": "Ai Status is required"
+        },
+        "language": {
+          "label": "Language",
+          "placeholder": "Enter language",
+          "error": "Language is required"
+        },
+        "status": {
+          "label": "Status",
+          "placeholder": "Enter status",
+          "error": "Status is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        },
+        "abstractTranslation": {
+          "label": "Abstract Translation",
+          "placeholder": "Enter abstract translation",
+          "error": "Abstract Translation is required"
+        },
+        "tldrTranslation": {
+          "label": "Tldr Translation",
+          "placeholder": "Enter tldr translation",
+          "error": "Tldr Translation is required"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Community Of Expertise",
+          "placeholder": "Select community of expertise",
+          "error": "Community Of Expertise is required",
+          "list": "Community Of Expertises"
+        },
+        "taxonomy": {
+          "label": "Taxonomy",
+          "placeholder": "Select taxonomy",
+          "error": "Taxonomy is required",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Author",
+          "placeholder": "Select author",
+          "error": "Author is required",
+          "list": "Users"
+        },
+        "article": {
+          "label": "Article",
+          "placeholder": "Select article",
+          "error": "Article is required",
+          "list": "Articles"
+        }
+      },
+      "sections": {
+        "details": "Details"
+      }
+    },
+    "discussionreply": {
+      "add_reply": "Add a reply",
+      "empty": "No replies yet",
+      "approved": "Approved answer",
+      "confirm_delete": "This reply will be removed for everyone. Continue?",
+      "unknown_author": "Unknown author",
+      "actions": {
+        "submit": "Post reply",
+        "approve": "Mark as answer",
+        "delete": "Delete reply"
+      },
+      "errors": {
+        "create": "The reply could not be posted",
+        "approve": "The reply could not be approved",
+        "delete": "The reply could not be deleted"
+      },
+      "fields": {
+        "content": {
+          "label": "Content",
+          "placeholder": "Enter content",
+          "error": "Content is required"
+        },
+        "translation": {
+          "label": "Translation",
+          "placeholder": "Enter translation",
+          "error": "Translation is required"
+        }
+      },
+      "relationships": {
+        "discussion": {
+          "label": "Discussion",
+          "placeholder": "Select discussion",
+          "error": "Discussion is required",
+          "list": "Discussions",
+          "fields": {
+            "approvedReply": {
+              "label": "Approved Reply",
+              "placeholder": "Enter approved reply",
+              "error": "Approved Reply is required"
+            }
+          }
+        },
+        "author": {
+          "label": "Author",
+          "placeholder": "Select author",
+          "error": "Author is required",
+          "list": "Users"
+        }
+      },
+      "sections": {
+        "details": "Details"
+      }
+    }
+  }
+}

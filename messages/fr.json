@@ -1,0 +1,675 @@
+{
+  "features": {
+    "content": {
+      "status": {
+        "cluster": "Cluster",
+        "proposed": "Proposé",
+        "knowledge": "Connaissance"
+      },
+      "actions": {
+        "propose": "Proposer comme connaissance",
+        "approve": "Approuver comme connaissance",
+        "reject": "Renvoyer au cluster"
+      },
+      "errors": {
+        "propose": "Le contenu n'a pas pu être proposé",
+        "approve": "Le contenu n'a pas pu être approuvé",
+        "reject": "Le contenu n'a pas pu être renvoyé"
+      },
+      "import": {
+        "title": "Importer depuis un fichier",
+        "description": "PDF, Word, texte brut ou Markdown. Le texte est ajouté à l'éditeur ci-dessus.",
+        "click_drag": "Cliquez ou déposez un fichier à importer",
+        "error": "Le fichier n'a pas pu être importé"
+      }
+    },
+    "translations": {
+      "title": "Traductions",
+      "save": "Enregistrer la traduction",
+      "saved": "Traduction enregistrée",
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom traduit"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Saisissez la description traduite"
+        },
+        "content": {
+          "label": "Contenu",
+          "placeholder": "Saisissez le contenu traduit"
+        },
+        "abstract": {
+          "label": "Résumé",
+          "placeholder": "Saisissez le résumé traduit"
+        },
+        "tldr": {
+          "label": "TL;DR",
+          "placeholder": "Saisissez le TL;DR traduit"
+        }
+      }
+    },
+    "document": {
+      "actions": {
+        "download": "Télécharger"
+      },
+      "errors": {
+        "download": "Le lien de téléchargement n'a pas pu être créé",
+        "no_company": "Aucune entreprise n'est sélectionnée",
+        "no_file": "Choisissez un fichier à téléverser"
+      },
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom du document",
+          "error": "Le nom est requis"
+        },
+        "folder": {
+          "label": "Dossier",
+          "placeholder": "Saisissez le chemin du dossier"
+        },
+        "author": {
+          "label": "Auteur"
+        },
+        "relevance": {
+          "label": "Pertinence"
+        },
+        "item": {
+          "error": "Veuillez sélectionner un élément"
+        },
+        "url": {
+          "label": "Ouvrir le document",
+          "placeholder": "Saisissez l'URL",
+          "error": "L'URL est requise"
+        },
+        "abstract": {
+          "label": "Résumé",
+          "placeholder": "Saisissez le résumé",
+          "error": "Le résumé est requis"
+        },
+        "tldr": {
+          "label": "Résumé express",
+          "placeholder": "Saisissez le résumé express",
+          "error": "Le résumé express est requis"
+        },
+        "aiStatus": {
+          "label": "Statut IA",
+          "placeholder": "Saisissez le statut IA",
+          "error": "Le statut IA est requis"
+        },
+        "language": {
+          "label": "Langue",
+          "placeholder": "Saisissez la langue",
+          "error": "La langue est requise"
+        },
+        "status": {
+          "label": "Statut",
+          "placeholder": "Saisissez le statut",
+          "error": "Le statut est requis"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        },
+        "abstractTranslation": {
+          "label": "Traduction du résumé",
+          "placeholder": "Saisissez la traduction du résumé",
+          "error": "La traduction du résumé est requise"
+        },
+        "tldrTranslation": {
+          "label": "Traduction du résumé express",
+          "placeholder": "Saisissez la traduction du résumé express",
+          "error": "La traduction du résumé express est requise"
+        }
+      },
+      "sections": {
+        "details": "Détails"
+      },
+      "click_drag": "Cliquez ou déposez un fichier à téléverser",
+      "re_upload": "Déposez un nouveau fichier pour remplacer l'actuel",
+      "tabs": {
+        "preview": "Aperçu",
+        "single": "Téléversement unique",
+        "multiple": "Téléversement groupé"
+      },
+      "upload": {
+        "uploading": "Téléversement...",
+        "progress": "{uploaded} sur {total} téléversés",
+        "failed_uploads": "Téléversements en échec",
+        "files_selected": "{count} fichiers sélectionnés",
+        "drop_hint": "Cliquez ou déposez des fichiers à téléverser"
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Communauté d'expertise",
+          "placeholder": "Sélectionnez la communauté d'expertise",
+          "error": "La communauté d'expertise est requise",
+          "list": "Communautés d'expertise"
+        },
+        "taxonomy": {
+          "label": "Taxonomie",
+          "placeholder": "Sélectionnez la taxonomie",
+          "error": "La taxonomie est requise",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Auteur",
+          "placeholder": "Sélectionnez l'auteur",
+          "error": "L'auteur est requis",
+          "list": "Utilisateurs"
+        },
+        "user": {
+          "label": "Utilisateur",
+          "placeholder": "Sélectionnez l'utilisateur",
+          "error": "L'utilisateur est requis",
+          "list": "Utilisateurs"
+        }
+      }
+    },
+    "cluster": {
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Saisissez une description",
+          "error": "La description est requise"
+        },
+        "isGlobal": {
+          "label": "Global",
+          "placeholder": "Indiquez si c'est global",
+          "error": "Le champ Global est requis"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Cluster parent",
+          "placeholder": "Sélectionnez le cluster parent",
+          "error": "Le cluster parent est requis",
+          "list": "Clusters"
+        },
+        "cluster": {
+          "label": "Cluster",
+          "placeholder": "Sélectionnez le cluster",
+          "error": "Le cluster est requis",
+          "list": "Clusters"
+        },
+        "user": {
+          "label": "Utilisateur",
+          "placeholder": "Sélectionnez l'utilisateur",
+          "error": "L'utilisateur est requis",
+          "list": "Utilisateurs"
+        }
+      },
+      "sections": {
+        "details": "Détails",
+        "members": "Membres",
+        "managers": "Gestionnaires",
+        "requests": "Demandes d'accès",
+        "directory": "Tous les clusters"
+      },
+      "access": {
+        "request": "Demander l'accès",
+        "pending": "Accès demandé",
+        "withdraw": "Retirer la demande",
+        "request_error": "Impossible de demander l'accès",
+        "withdraw_error": "Impossible de retirer la demande",
+        "approve_error": "Impossible d'approuver la demande",
+        "reject_error": "Impossible de refuser la demande",
+        "remove_error": "Impossible de retirer la personne",
+        "add_user": "Ajouter un membre",
+        "add_manager": "Ajouter un gestionnaire",
+        "add_user_failed": "Impossible d'ajouter la personne"
+      }
+    },
+    "communityofexpertise": {
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Saisissez une description",
+          "error": "La description est requise"
+        },
+        "image": {
+          "label": "Image",
+          "placeholder": "Saisissez l'image",
+          "error": "L'image est requise"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Communauté d'expertise parente",
+          "placeholder": "Sélectionnez la communauté d'expertise parente",
+          "error": "La communauté d'expertise parente est requise",
+          "list": "Communautés d'expertise"
+        },
+        "cluster": {
+          "label": "Cluster",
+          "placeholder": "Sélectionnez le cluster",
+          "error": "Le cluster est requis",
+          "list": "Clusters"
+        },
+        "communityofexpertise": {
+          "label": "Communauté d'expertise",
+          "placeholder": "Sélectionnez la communauté d'expertise",
+          "error": "La communauté d'expertise est requise",
+          "list": "Communautés d'expertise"
+        },
+        "user": {
+          "label": "Utilisateur",
+          "placeholder": "Sélectionnez l'utilisateur",
+          "error": "L'utilisateur est requis",
+          "list": "Utilisateurs"
+        }
+      },
+      "sections": {
+        "details": "Détails",
+        "members": "Membres",
+        "managers": "Gestionnaires",
+        "requests": "Demandes d'accès",
+        "directory": "Toutes les communautés d'expertise"
+      },
+      "access": {
+        "request": "Demander l'accès",
+        "pending": "Accès demandé",
+        "withdraw": "Retirer la demande",
+        "request_error": "Impossible de demander l'accès",
+        "withdraw_error": "Impossible de retirer la demande",
+        "approve_error": "Impossible d'approuver la demande",
+        "reject_error": "Impossible de refuser la demande",
+        "remove_error": "Impossible de retirer le membre"
+      },
+      "actions": {
+        "add_user": "Ajouter un membre"
+      },
+      "roles": {
+        "label": "Rôle",
+        "values": {
+          "sponsor": "Parrain",
+          "leader": "Responsable",
+          "core_member": "Membre principal",
+          "expert": "Expert",
+          "member": "Membre"
+        },
+        "errors": {
+          "update_failed": "Impossible de changer le rôle",
+          "add_user_failed": "Impossible d'ajouter le membre"
+        }
+      }
+    },
+    "taxonomy": {
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Saisissez une description",
+          "error": "La description est requise"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        }
+      },
+      "relationships": {
+        "parent": {
+          "label": "Taxonomie parente",
+          "placeholder": "Sélectionnez la taxonomie parente",
+          "error": "La taxonomie parente est requise",
+          "list": "Taxonomies"
+        },
+        "taxonomy": {
+          "label": "Taxonomie",
+          "placeholder": "Sélectionnez la taxonomie",
+          "error": "La taxonomie est requise",
+          "list": "Taxonomies"
+        },
+        "communityofexpertise": {
+          "label": "Communauté d'expertise",
+          "placeholder": "Sélectionnez la communauté d'expertise",
+          "error": "La communauté d'expertise est requise",
+          "list": "Communautés d'expertise"
+        }
+      },
+      "sections": {
+        "details": "Détails"
+      }
+    },
+    "skill": {
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Saisissez une description",
+          "error": "La description est requise"
+        },
+        "image": {
+          "label": "Image",
+          "placeholder": "Saisissez l'image",
+          "error": "L'image est requise"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        }
+      },
+      "relationships": {
+        "taxonomy": {
+          "label": "Taxonomie",
+          "placeholder": "Sélectionnez la taxonomie",
+          "error": "La taxonomie est requise",
+          "list": "Taxonomies"
+        },
+        "user": {
+          "label": "Utilisateur",
+          "placeholder": "Sélectionnez l'utilisateur",
+          "error": "L'utilisateur est requis",
+          "list": "Utilisateurs"
+        }
+      },
+      "sections": {
+        "details": "Détails",
+        "holders": "Personnes possédant cette compétence"
+      },
+      "actions": {
+        "claim": "Revendiquer cette compétence",
+        "claim_skill_title": "Revendiquer cette compétence",
+        "claim_skill_description": "Dites à vos collègues à quel point vous maîtrisez {name}.",
+        "claim_error": "Impossible de revendiquer la compétence",
+        "add_user": "Ajouter une personne"
+      },
+      "proficiency": {
+        "label": "Niveau",
+        "values": {
+          "aware": "Initié",
+          "skilled": "Compétent",
+          "expert": "Expert",
+          "master": "Maître"
+        },
+        "errors": {
+          "update_failed": "Impossible de changer le niveau",
+          "add_user_failed": "Impossible d'ajouter la personne",
+          "remove_failed": "Impossible de retirer la personne"
+        }
+      }
+    },
+    "accessrequest": {
+      "title": "Demandes d'accès",
+      "actions": {
+        "approve": "Approuver",
+        "reject": "Refuser"
+      },
+      "fields": {
+        "user": {
+          "label": "Personne"
+        },
+        "target": {
+          "label": "Accès demandé à"
+        },
+        "type": {
+          "label": "Type"
+        },
+        "requestedAt": {
+          "label": "Demandé le"
+        }
+      },
+      "errors": {
+        "approve": "Impossible d'approuver la demande",
+        "reject": "Impossible de refuser la demande"
+      }
+    },
+    "article": {
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "content": {
+          "label": "Contenu",
+          "placeholder": "Saisissez le contenu",
+          "error": "Le contenu est requis"
+        },
+        "abstract": {
+          "label": "Résumé",
+          "placeholder": "Saisissez le résumé",
+          "error": "Le résumé est requis"
+        },
+        "tldr": {
+          "label": "Résumé express",
+          "placeholder": "Saisissez le résumé express",
+          "error": "Le résumé express est requis"
+        },
+        "aiStatus": {
+          "label": "Statut IA",
+          "placeholder": "Saisissez le statut IA",
+          "error": "Le statut IA est requis"
+        },
+        "language": {
+          "label": "Langue",
+          "placeholder": "Saisissez la langue",
+          "error": "La langue est requise"
+        },
+        "status": {
+          "label": "Statut",
+          "placeholder": "Saisissez le statut",
+          "error": "Le statut est requis"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        },
+        "abstractTranslation": {
+          "label": "Traduction du résumé",
+          "placeholder": "Saisissez la traduction du résumé",
+          "error": "La traduction du résumé est requise"
+        },
+        "tldrTranslation": {
+          "label": "Traduction du résumé express",
+          "placeholder": "Saisissez la traduction du résumé express",
+          "error": "La traduction du résumé express est requise"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Communauté d'expertise",
+          "placeholder": "Sélectionnez la communauté d'expertise",
+          "error": "La communauté d'expertise est requise",
+          "list": "Communautés d'expertise"
+        },
+        "taxonomy": {
+          "label": "Taxonomie",
+          "placeholder": "Sélectionnez la taxonomie",
+          "error": "La taxonomie est requise",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Auteur",
+          "placeholder": "Sélectionnez l'auteur",
+          "error": "L'auteur est requis",
+          "list": "Utilisateurs"
+        },
+        "user": {
+          "label": "Utilisateur",
+          "placeholder": "Sélectionnez l'utilisateur",
+          "error": "L'utilisateur est requis",
+          "list": "Utilisateurs"
+        }
+      },
+      "sections": {
+        "details": "Détails"
+      }
+    },
+    "discussion": {
+      "actions": {
+        "generate_article": "Générer un article"
+      },
+      "errors": {
+        "generate_article": "L'article n'a pas pu être généré"
+      },
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "placeholder": "Saisissez le nom",
+          "error": "Le nom est requis"
+        },
+        "content": {
+          "label": "Contenu",
+          "placeholder": "Saisissez le contenu",
+          "error": "Le contenu est requis"
+        },
+        "abstract": {
+          "label": "Résumé",
+          "placeholder": "Saisissez le résumé",
+          "error": "Le résumé est requis"
+        },
+        "tldr": {
+          "label": "Résumé express",
+          "placeholder": "Saisissez le résumé express",
+          "error": "Le résumé express est requis"
+        },
+        "aiStatus": {
+          "label": "Statut IA",
+          "placeholder": "Saisissez le statut IA",
+          "error": "Le statut IA est requis"
+        },
+        "language": {
+          "label": "Langue",
+          "placeholder": "Saisissez la langue",
+          "error": "La langue est requise"
+        },
+        "status": {
+          "label": "Statut",
+          "placeholder": "Saisissez le statut",
+          "error": "Le statut est requis"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        },
+        "abstractTranslation": {
+          "label": "Traduction du résumé",
+          "placeholder": "Saisissez la traduction du résumé",
+          "error": "La traduction du résumé est requise"
+        },
+        "tldrTranslation": {
+          "label": "Traduction du résumé express",
+          "placeholder": "Saisissez la traduction du résumé express",
+          "error": "La traduction du résumé express est requise"
+        }
+      },
+      "relationships": {
+        "communityofexpertise": {
+          "label": "Communauté d'expertise",
+          "placeholder": "Sélectionnez la communauté d'expertise",
+          "error": "La communauté d'expertise est requise",
+          "list": "Communautés d'expertise"
+        },
+        "taxonomy": {
+          "label": "Taxonomie",
+          "placeholder": "Sélectionnez la taxonomie",
+          "error": "La taxonomie est requise",
+          "list": "Taxonomies"
+        },
+        "author": {
+          "label": "Auteur",
+          "placeholder": "Sélectionnez l'auteur",
+          "error": "L'auteur est requis",
+          "list": "Utilisateurs"
+        },
+        "article": {
+          "label": "Article",
+          "placeholder": "Sélectionnez l'article",
+          "error": "L'article est requis",
+          "list": "Articles"
+        }
+      },
+      "sections": {
+        "details": "Détails"
+      }
+    },
+    "discussionreply": {
+      "add_reply": "Ajoutez une réponse",
+      "empty": "Aucune réponse pour l'instant",
+      "approved": "Réponse approuvée",
+      "confirm_delete": "Cette réponse sera supprimée pour tout le monde. Continuer ?",
+      "unknown_author": "Auteur inconnu",
+      "actions": {
+        "submit": "Publier la réponse",
+        "approve": "Marquer comme réponse",
+        "delete": "Supprimer la réponse"
+      },
+      "errors": {
+        "create": "La réponse n'a pas pu être publiée",
+        "approve": "La réponse n'a pas pu être approuvée",
+        "delete": "La réponse n'a pas pu être supprimée"
+      },
+      "fields": {
+        "content": {
+          "label": "Contenu",
+          "placeholder": "Saisissez le contenu",
+          "error": "Le contenu est requis"
+        },
+        "translation": {
+          "label": "Traduction",
+          "placeholder": "Saisissez la traduction",
+          "error": "La traduction est requise"
+        }
+      },
+      "relationships": {
+        "discussion": {
+          "label": "Discussion",
+          "placeholder": "Sélectionnez la discussion",
+          "error": "La discussion est requise",
+          "list": "Discussions",
+          "fields": {
+            "approvedReply": {
+              "label": "Réponse approuvée",
+              "placeholder": "Saisissez la réponse approuvée",
+              "error": "La réponse approuvée est requise"
+            }
+          }
+        },
+        "author": {
+          "label": "Auteur",
+          "placeholder": "Sélectionnez l'auteur",
+          "error": "L'auteur est requis",
+          "list": "Utilisateurs"
+        }
+      },
+      "sections": {
+        "details": "Détails"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "entities": {
+    "trainings": "{count, plural, =1 {Training} other {Trainings}}"
+  }
+}

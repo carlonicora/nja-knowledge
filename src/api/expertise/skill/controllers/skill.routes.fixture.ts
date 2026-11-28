@@ -1,0 +1,20 @@
+/** Today's routes of SkillController, copied from the controller before the move. */
+export const SKILL_ROUTES: Record<string, { method: string; path: string }> = {
+  findAll: { method: "GET", path: "expertise-skills" },
+  findById: { method: "GET", path: "expertise-skills/:skillId" },
+  create: { method: "POST", path: "expertise-skills" },
+  update: { method: "PUT", path: "expertise-skills/:skillId" },
+  delete: { method: "DELETE", path: "expertise-skills/:skillId" },
+  findByTaxonomy: { method: "GET", path: "taxonomies/:taxonomyId/expertise-skills" },
+  findByUser: { method: "GET", path: "users/:userId/expertise-skills" },
+  addTaxonomies: { method: "POST", path: "expertise-skills/:skillId/taxonomies" },
+  removeTaxonomies: { method: "DELETE", path: "expertise-skills/:skillId/taxonomies" },
+  addTaxonomy: { method: "POST", path: "expertise-skills/:skillId/taxonomies/:taxonomyId" },
+  removeTaxonomy: { method: "DELETE", path: "expertise-skills/:skillId/taxonomies/:taxonomyId" },
+  addUsers: { method: "POST", path: "expertise-skills/:skillId/users" },
+  removeUsers: { method: "DELETE", path: "expertise-skills/:skillId/users" },
+  addUser: { method: "POST", path: "expertise-skills/:skillId/users/:userId" },
+  removeUser: { method: "DELETE", path: "expertise-skills/:skillId/users/:userId" },
+  updateProficiency: { method: "PATCH", path: "expertise-skills/:skillId/users/:userId/proficiency" },
+  patchTranslations: { method: "PATCH", path: "expertise-skills/:skillId/translations" },
+};

@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["vitest/globals", "node", "@testing-library/jest-dom/vitest"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "strictFunctionTypes": false,
+    "strictPropertyInitialization": false,
+    "noImplicitThis": false,
+    "noEmit": true,
+    "paths": {
+      "@carlonicora/nja-knowledge/api": ["./src/api/index.ts"],
+      "@carlonicora/nja-knowledge/web/core": ["./src/web/core.ts"],
+      "@carlonicora/nja-knowledge/web": ["./src/web/index.ts"],
+      "@carlonicora/nja-knowledge/seed": ["./src/seed/index.ts"],
+      "@carlonicora/nja-knowledge/messages/*": ["./messages/*"],
+      "@/*": ["./examples/fixtures/web/*"],
+      "src/*": ["./examples/fixtures/api/*"]
+    }
+  },
+  "include": ["src/**/*", "examples/**/*", "examples/**/*.json", "checks/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

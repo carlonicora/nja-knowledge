@@ -11,10 +11,17 @@ import { TaxonomyService } from "./services/taxonomy.service";
   imports: [AuditModule, GraphModule],
 })
 export class TaxonomyModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly taxonomyService: TaxonomyService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(TaxonomyDescriptor.model);
-    this.graphRegistry.register({ descriptor: TaxonomyDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.Taxonomy });
+    this.graphRegistry.register({
+      descriptor: TaxonomyDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.Taxonomy,
+      service: this.taxonomyService,
+    });
   }
 }

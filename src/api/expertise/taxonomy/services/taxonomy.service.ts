@@ -30,7 +30,6 @@ export class TaxonomyService extends AbstractService<Taxonomy, typeof TaxonomyDe
 
   // Inherited methods:
   // - find, findById, create, put, patch
-  // - patchFromDTO
   // - findByRelated
 
   /**
@@ -73,6 +72,28 @@ export class TaxonomyService extends AbstractService<Taxonomy, typeof TaxonomyDe
 
     params.data.attributes = preserveTranslations(params.data.attributes, current);
     return super.putFromDTO(params);
+  }
+
+  /** PATCH mirrors PUT; the move and parent checks act only when the body carries those relationships. */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    const current = await this.taxonomyRepository.findById({ id: params.data.id });
+    if (!current) throw new NotFoundException();
+
+    await this.assertManagesCommunity({ communityOfExpertiseId: current.communityOfExpertise?.id });
+
+    const [communityOfExpertiseId] = this.relationshipIds(params.data, COMMUNITY_OF_EXPERTISE_KEYS);
+    if (communityOfExpertiseId && communityOfExpertiseId !== current.communityOfExpertise?.id)
+      await this.assertManagesCommunity({ communityOfExpertiseId });
+
+    const [parentId] = this.relationshipIds(params.data, PARENT_KEYS);
+    await this.assertParentInCompany({ parentId });
+    if (parentId && (await this.taxonomyRepository.hasChildren({ id: params.data.id })))
+      throw new BadRequestException("A taxonomy with children cannot be given a parent");
+    if (parentId && (await this.taxonomyRepository.hasParent({ id: parentId })))
+      throw new BadRequestException("A taxonomy tree has two levels: a child cannot be a parent");
+
+    params.data.attributes = preserveTranslations(params.data.attributes, current);
+    return super.patchFromDTO(params);
   }
 
   async delete(params: { id: string }): Promise<void> {

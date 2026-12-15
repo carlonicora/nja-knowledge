@@ -21,13 +21,17 @@ import { CommunityOfExpertiseService } from "./services/community-of-expertise.s
   imports: [AuditModule, S3Module, GraphModule],
 })
 export class CommunityOfExpertiseModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly communityOfExpertiseService: CommunityOfExpertiseService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(CommunityOfExpertiseDescriptor.model);
     this.graphRegistry.register({
       descriptor: CommunityOfExpertiseDescriptor,
       moduleId: KNOWLEDGE_MODULE_IDS.CommunityOfExpertise,
+      service: this.communityOfExpertiseService,
     });
   }
 }

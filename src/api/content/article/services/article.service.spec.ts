@@ -7,6 +7,7 @@ import { ArticleRepository } from "../repositories/article.repository";
 import { ArticleDescriptor, Article } from "../entities/article";
 import { getQueueToken } from "@nestjs/bullmq";
 import {
+  AbstractService,
   AiStatus,
   AuditService,
   ChunkService,
@@ -1015,6 +1016,53 @@ describe("ArticleService", () => {
 
       expect(webSocketService.sendMessageToCompany).not.toHaveBeenCalled();
       expect(webSocketService.broadcast).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+    let queueSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      queueSpy = vi.spyOn(service, "queueForProcessing").mockResolvedValue(undefined);
+      repository.findById.mockResolvedValue(MOCK_ARTICLE);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    const patchDto = (attributes: Record<string, unknown>) => ({
+      data: { id: TEST_IDS.articleId, type: "articles", attributes },
+    });
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.userCan.mockResolvedValue(false);
+
+      await expect(service.patchFromDTO(patchDto({ name: "x" }))).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("drops status and aiStatus from a PATCH body", async () => {
+      await service.patchFromDTO(patchDto({ title: "x", status: "published", aiStatus: "done" }));
+
+      const received = (patchSpy.mock.calls[0][0] as any).data.attributes;
+      expect(received).not.toHaveProperty("status");
+      expect(received).not.toHaveProperty("aiStatus");
+      expect(received.title).toBe("x");
+    });
+
+    it("skips the processing queue when the triggering field is absent", async () => {
+      await service.patchFromDTO(patchDto({ name: "x" }));
+
+      expect(patchSpy).toHaveBeenCalled();
+      expect(queueSpy).not.toHaveBeenCalled();
+    });
+
+    it("re-queues processing when content changes", async () => {
+      await service.patchFromDTO(patchDto({ content: "changed-content" }));
+
+      expect(queueSpy).toHaveBeenCalledTimes(1);
+      expect(queueSpy).toHaveBeenCalledWith({ id: TEST_IDS.articleId });
     });
   });
 });

@@ -17,10 +17,17 @@ import { SkillService } from "./services/skill.service";
   imports: [AuditModule, S3Module, GraphModule],
 })
 export class SkillModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly skillService: SkillService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(SkillDescriptor.model);
-    this.graphRegistry.register({ descriptor: SkillDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.ExpertiseSkill });
+    this.graphRegistry.register({
+      descriptor: SkillDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.ExpertiseSkill,
+      service: this.skillService,
+    });
   }
 }

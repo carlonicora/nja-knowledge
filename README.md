@@ -8,7 +8,7 @@ Content and expertise for apps built on `@carlonicora/nestjs-neo4jsonapi` and `@
 
 | Requirement | Version or note |
 |---|---|
-| `@carlonicora/nestjs-neo4jsonapi` | 8.36.0 or later |
+| `@carlonicora/nestjs-neo4jsonapi` | 8.42.0 or later |
 | `@carlonicora/nextjs-jsonapi` | 6.46.0 or later |
 | A worker process | the API started in worker mode. The article, discussion and document processors and the chunk pipeline that feeds the AI summaries run only there |
 | Redis, Neo4j and S3 | Redis holds the queues, S3 the uploaded documents and the community images. The libraries already need all three |
@@ -21,7 +21,7 @@ The package has no `dependencies`. Every peer is optional: an app installs the p
 
 | Package | Range | Half |
 |---|---|---|
-| `@carlonicora/nestjs-neo4jsonapi` | `^8.36.0` | API |
+| `@carlonicora/nestjs-neo4jsonapi` | `^8.42.0` | API |
 | `@carlonicora/nextjs-jsonapi` | `^6.46.0` | Web |
 | `@hookform/resolvers` | `^7.0.6` | Web |
 | `@nestjs/bullmq` | `^12.0.2` | API |

@@ -79,6 +79,21 @@ export class DiscussionReplyService extends AbstractService<
     return super.putFromDTO(params);
   }
 
+  /** PATCH mirrors PUT, except that the thread is checked only when the body carries `discussion`. */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    await this.assertAuthor({ id: params.data.id });
+    const current = await this.discussionReplyRepository.findById({ id: params.data.id });
+
+    if (params.data.relationships?.discussion !== undefined) {
+      const target = (params.data.relationships?.discussion?.data as { id: string } | undefined)?.id;
+      if (target !== current?.discussion?.id) throw new BadRequestException("A reply cannot change discussion");
+    }
+
+    stripApprovedReply(params.data);
+    params.data.attributes = preserveTranslations(params.data.attributes, current);
+    return super.patchFromDTO(params);
+  }
+
   async delete(params: { id: string }): Promise<void> {
     await this.assertAuthor(params);
     return super.delete(params);

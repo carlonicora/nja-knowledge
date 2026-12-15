@@ -111,6 +111,37 @@ export class DocumentService extends AbstractService<Document, typeof DocumentDe
     return updated;
   }
 
+  /**
+   * PATCH mirrors PUT: the same edit, community and taxonomy checks, the stored translations carried
+   * over, and `status`/`aiStatus` dropped from the body (they move only through propose/approve/reject).
+   * Processing is re-queued only when the body carries a changed `url`.
+   */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    await this.assertEditable({ id: params.data.id });
+    const before = await this.documentRepository.findById({ id: params.data.id });
+    await this.assertCommunityChangeAllowed(params.data, before);
+    await this.assertTaxonomiesInCompany(params.data);
+
+    const attributes = params.data.attributes ?? {};
+    if ("url" in attributes && attributes.url !== before?.url) {
+      // A new file key: refused unless it sits in the caller's own documents folder.
+      await this.s3ClientKeys.assertClientKey({ key: attributes.url, folder: KNOWLEDGE_S3_FOLDERS.documents });
+    }
+
+    params.data.attributes = preserveTranslations(params.data.attributes, before);
+    delete params.data.attributes.status;
+    delete params.data.attributes.aiStatus;
+
+    const updated = await super.patchFromDTO(params);
+
+    const userId = this.clsService.get("userId");
+    if (userId) await this.documentRepository.addEditor({ id: params.data.id, userId });
+
+    if ("url" in attributes && attributes.url !== before?.url) await this.queueForProcessing({ id: params.data.id });
+
+    return updated;
+  }
+
   async delete(params: { id: string }): Promise<void> {
     await this.assertEditable(params);
     return super.delete(params);

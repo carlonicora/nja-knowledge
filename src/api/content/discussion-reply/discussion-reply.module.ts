@@ -12,13 +12,17 @@ import { DiscussionReplyService } from "./services/discussion-reply.service";
   imports: [AuditModule, GraphModule, DiscussionModule],
 })
 export class DiscussionReplyModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly discussionReplyService: DiscussionReplyService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(DiscussionReplyDescriptor.model);
     this.graphRegistry.register({
       descriptor: DiscussionReplyDescriptor,
       moduleId: KNOWLEDGE_MODULE_IDS.DiscussionReply,
+      service: this.discussionReplyService,
     });
   }
 }

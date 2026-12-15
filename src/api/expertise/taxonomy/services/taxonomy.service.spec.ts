@@ -5,7 +5,7 @@ import { BadRequestException, NotFoundException, ForbiddenException } from "@nes
 import { TaxonomyService } from "./taxonomy.service";
 import { TaxonomyRepository } from "../repositories/taxonomy.repository";
 import { TaxonomyDescriptor, Taxonomy } from "../entities/taxonomy";
-import { AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
+import { AbstractService, AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
 
 describe("TaxonomyService", () => {
   let service: TaxonomyService;
@@ -597,6 +597,33 @@ describe("TaxonomyService", () => {
         ForbiddenException,
       );
       expect(repository.patchTranslations).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      repository.findById.mockResolvedValue(MOCK_TAXONOMY);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    const patchDto = { id: TEST_IDS.taxonomyId, type: "taxonomies", attributes: { name: "x" } };
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.managesCommunity.mockResolvedValue(false);
+
+      await expect(service.patchFromDTO({ data: patchDto })).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("throws NotFoundException for a missing taxonomy", async () => {
+      repository.findById.mockResolvedValue(null);
+
+      await expect(service.patchFromDTO({ data: patchDto })).rejects.toThrow(NotFoundException);
+      expect(patchSpy).not.toHaveBeenCalled();
     });
   });
 });

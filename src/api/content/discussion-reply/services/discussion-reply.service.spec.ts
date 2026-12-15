@@ -5,7 +5,7 @@ import { BadRequestException, NotFoundException, ForbiddenException } from "@nes
 import { DiscussionReplyService } from "./discussion-reply.service";
 import { DiscussionReplyRepository } from "../repositories/discussion-reply.repository";
 import { DiscussionReplyDescriptor, DiscussionReply } from "../entities/discussion-reply";
-import { AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
+import { AbstractService, AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
 import { DiscussionRepository } from "../../discussion/repositories/discussion.repository";
 
 describe("DiscussionReplyService", () => {
@@ -495,6 +495,64 @@ describe("DiscussionReplyService", () => {
 
       expect(repository.create).toHaveBeenCalled();
       expect(repository.create.mock.calls[0][0]).not.toHaveProperty("approvedReply");
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      repository.findById.mockResolvedValue(MOCK_DISCUSSIONREPLY);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.userCan.mockResolvedValue(false);
+
+      await expect(
+        service.patchFromDTO({
+          data: { id: TEST_IDS.discussionReplyId, type: "discussion-replies", attributes: { content: "x" } },
+        }),
+      ).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("strips approvedReply from relationship meta", async () => {
+      await service.patchFromDTO({
+        data: {
+          id: TEST_IDS.discussionReplyId,
+          type: "discussion-replies",
+          attributes: { content: "x" },
+          relationships: {
+            discussion: {
+              data: { id: TEST_IDS.discussionId, type: "discussions", meta: { approvedReply: true } },
+              meta: { approvedReply: true },
+            },
+          },
+        },
+      });
+
+      const relationship = (patchSpy.mock.calls[0][0] as any).data.relationships.discussion;
+      expect(relationship.meta).not.toHaveProperty("approvedReply");
+      expect(relationship.data.meta).not.toHaveProperty("approvedReply");
+    });
+
+    it("refuses a discussion change", async () => {
+      await expect(
+        service.patchFromDTO({
+          data: {
+            id: TEST_IDS.discussionReplyId,
+            type: "discussion-replies",
+            attributes: {},
+            relationships: {
+              discussion: { data: { id: "other000-0001-4000-a000-0000000000001", type: "discussions" } },
+            },
+          },
+        }),
+      ).rejects.toThrow(BadRequestException);
+      expect(patchSpy).not.toHaveBeenCalled();
     });
   });
 });

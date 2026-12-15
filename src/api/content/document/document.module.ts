@@ -39,10 +39,17 @@ import { DocumentService } from "./services/document.service";
   ],
 })
 export class DocumentModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly documentService: DocumentService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(DocumentDescriptor.model);
-    this.graphRegistry.register({ descriptor: DocumentDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.Document });
+    this.graphRegistry.register({
+      descriptor: DocumentDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.Document,
+      service: this.documentService,
+    });
   }
 }

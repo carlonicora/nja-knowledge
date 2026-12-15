@@ -5,7 +5,7 @@ import { BadRequestException, NotFoundException, ForbiddenException } from "@nes
 import { SkillService } from "./skill.service";
 import { SkillRepository } from "../repositories/skill.repository";
 import { SkillDescriptor, Skill } from "../entities/skill";
-import { AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
+import { AbstractService, AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
 
 describe("SkillService", () => {
   let service: SkillService;
@@ -766,6 +766,51 @@ describe("SkillService", () => {
         ForbiddenException,
       );
       expect(repository.patchTranslations).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      repository.findById.mockResolvedValue(MOCK_SKILL);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.managesAnyTaxonomyCommunity.mockResolvedValue(false);
+
+      await expect(service.patchFromDTO({ data: VALID_DTO })).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("without taxonomies, checks the skill's current taxonomies", async () => {
+      const STORED_TAXONOMY = "taxonomy-0009-4000-a000-0000000000009";
+      repository.findById.mockResolvedValue({ ...MOCK_SKILL, taxonomy: [{ id: STORED_TAXONOMY }] } as Skill);
+
+      await service.patchFromDTO({
+        data: { id: TEST_IDS.skillId, type: "expertise-skills", attributes: { name: "x" } },
+      });
+
+      expect(repository.findById).toHaveBeenCalledWith({ id: TEST_IDS.skillId });
+      expect(repository.managesAnyTaxonomyCommunity).toHaveBeenCalledWith({ taxonomyIds: [STORED_TAXONOMY] });
+      expect(patchSpy).toHaveBeenCalled();
+    });
+
+    it("refuses an empty taxonomies array", async () => {
+      await expect(
+        service.patchFromDTO({
+          data: {
+            id: TEST_IDS.skillId,
+            type: "expertise-skills",
+            attributes: {},
+            relationships: { taxonomies: { data: [] } },
+          },
+        }),
+      ).rejects.toThrow(BadRequestException);
+      expect(patchSpy).not.toHaveBeenCalled();
     });
   });
 });

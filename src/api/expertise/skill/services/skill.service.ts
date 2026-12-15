@@ -31,7 +31,6 @@ export class SkillService extends AbstractService<Skill, typeof SkillDescriptor.
 
   // Inherited methods:
   // - find, findById, create, put, patch, delete
-  // - patchFromDTO
   // - findByRelated
 
   /** A skill is composed by at least one taxonomy, and only a manager of one of those communities may create it. */
@@ -55,6 +54,26 @@ export class SkillService extends AbstractService<Skill, typeof SkillDescriptor.
       await this.skillRepository.findById({ id: params.data.id }),
     );
     return super.putFromDTO(params);
+  }
+
+  /**
+   * PATCH mirrors PUT when the body carries the taxonomies (at least one, and the caller manages one
+   * of their communities). Without them, the caller must manage the skill's current taxonomies, as on delete.
+   */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    if (TAXONOMY_KEYS.some((key) => params.data.relationships?.[key] !== undefined)) {
+      const taxonomyIds = this.relationshipIds(params.data, TAXONOMY_KEYS);
+      if (taxonomyIds.length === 0) throw new BadRequestException("A skill is composed by at least one taxonomy");
+      await this.assertManagesAnyTaxonomyCommunity({ taxonomyIds });
+    } else {
+      await this.assertManagesSkill({ id: params.data.id });
+    }
+
+    params.data.attributes = preserveTranslations(
+      params.data.attributes,
+      await this.skillRepository.findById({ id: params.data.id }),
+    );
+    return super.patchFromDTO(params);
   }
 
   /**

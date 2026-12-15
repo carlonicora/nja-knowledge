@@ -5,7 +5,13 @@ import { BadRequestException, NotFoundException, ForbiddenException } from "@nes
 import { CommunityOfExpertiseService } from "./community-of-expertise.service";
 import { CommunityOfExpertiseRepository } from "../repositories/community-of-expertise.repository";
 import { CommunityOfExpertiseDescriptor, CommunityOfExpertise } from "../entities/community-of-expertise";
-import { AuditService, JsonApiService, Company, S3ClientKeyService } from "@carlonicora/nestjs-neo4jsonapi";
+import {
+  AbstractService,
+  AuditService,
+  JsonApiService,
+  Company,
+  S3ClientKeyService,
+} from "@carlonicora/nestjs-neo4jsonapi";
 import { RoleInCommunity } from "../../../../shared";
 import { AccessCypher } from "../../access/access.cypher";
 
@@ -1076,6 +1082,37 @@ describe("CommunityOfExpertiseService", () => {
         id: TEST_IDS.communityOfExpertiseId,
         predicate: AccessCypher.communityManaged,
       });
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      repository.findById.mockResolvedValue(MOCK_COMMUNITYOFEXPERTISE);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.userCan.mockResolvedValue(false);
+
+      await expect(
+        service.patchFromDTO({
+          data: { id: TEST_IDS.communityOfExpertiseId, type: "communities-of-expertise", attributes: { name: "x" } },
+        }),
+      ).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("skips the image key check when image is absent", async () => {
+      await service.patchFromDTO({
+        data: { id: TEST_IDS.communityOfExpertiseId, type: "communities-of-expertise", attributes: { name: "x" } },
+      });
+
+      expect(s3ClientKeys.assertClientKey).not.toHaveBeenCalled();
+      expect(patchSpy).toHaveBeenCalled();
     });
   });
 });

@@ -100,6 +100,33 @@ export class DiscussionService extends AbstractService<Discussion, typeof Discus
     return updated;
   }
 
+  /**
+   * PATCH mirrors PUT: the same edit, community and taxonomy checks, the stored translations carried
+   * over, and `status`/`aiStatus` dropped from the body (they move only through propose/approve/reject).
+   * Processing is re-queued only when the body carries a changed `content`.
+   */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    await this.assertEditable({ id: params.data.id });
+    const before = await this.discussionRepository.findById({ id: params.data.id });
+    await this.assertCommunityChangeAllowed(params.data, before);
+    await this.assertTaxonomiesInCompany(params.data);
+
+    params.data.attributes = preserveTranslations(params.data.attributes, before);
+    delete params.data.attributes.status;
+    delete params.data.attributes.aiStatus;
+
+    const updated = await super.patchFromDTO(params);
+
+    const userId = this.clsService.get("userId");
+    if (userId) await this.discussionRepository.addEditor({ id: params.data.id, userId });
+
+    const attributes = params.data.attributes ?? {};
+    if ("content" in attributes && attributes.content !== before?.content)
+      await this.queueForProcessing({ id: params.data.id });
+
+    return updated;
+  }
+
   async delete(params: { id: string }): Promise<void> {
     await this.assertEditable(params);
     return super.delete(params);

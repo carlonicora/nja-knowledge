@@ -29,7 +29,7 @@ export class ClusterService extends AbstractService<Cluster, typeof ClusterDescr
 
   // Inherited methods:
   // - find, findById, create, put, patch, delete
-  // - createFromDTO, putFromDTO, patchFromDTO
+  // - createFromDTO, putFromDTO
   // - findByRelated
 
   /** Every company always has a Global cluster; the list endpoint is where it is guaranteed. */
@@ -89,6 +89,27 @@ export class ClusterService extends AbstractService<Cluster, typeof ClusterDescr
 
     params.data.attributes = preserveTranslations(params.data.attributes, current);
     return super.putFromDTO(params);
+  }
+
+  /** PATCH mirrors PUT; the move checks act only when the body carries `parent`. */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    const id = params.data.id;
+    await this.assertManaged({ id });
+
+    const parentId = this.relationshipId(params.data, "parent");
+
+    if (parentId && (await this.clusterRepository.isGlobal({ id })))
+      throw new BadRequestException("The Global cluster cannot be moved");
+
+    if (parentId && (await this.clusterRepository.wouldCycle({ id, parentId })))
+      throw new BadRequestException("A cluster cannot be inside itself or one of its descendants");
+
+    const current = await this.clusterRepository.findById({ id });
+
+    if (parentId && parentId !== current?.parent?.id) await this.assertManaged({ id: parentId });
+
+    params.data.attributes = preserveTranslations(params.data.attributes, current);
+    return super.patchFromDTO(params);
   }
 
   async delete(params: { id: string }): Promise<void> {

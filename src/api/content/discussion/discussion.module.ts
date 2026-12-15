@@ -39,10 +39,17 @@ import { DiscussionService } from "./services/discussion.service";
   ],
 })
 export class DiscussionModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly discussionService: DiscussionService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(DiscussionDescriptor.model);
-    this.graphRegistry.register({ descriptor: DiscussionDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.Discussion });
+    this.graphRegistry.register({
+      descriptor: DiscussionDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.Discussion,
+      service: this.discussionService,
+    });
   }
 }

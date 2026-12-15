@@ -37,10 +37,17 @@ import { ArticleService } from "./services/article.service";
   ],
 })
 export class ArticleModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly articleService: ArticleService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(ArticleDescriptor.model);
-    this.graphRegistry.register({ descriptor: ArticleDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.Article });
+    this.graphRegistry.register({
+      descriptor: ArticleDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.Article,
+      service: this.articleService,
+    });
   }
 }

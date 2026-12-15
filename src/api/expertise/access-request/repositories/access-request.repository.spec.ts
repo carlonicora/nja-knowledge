@@ -43,7 +43,14 @@ describe("AccessRequestRepository", () => {
         AccessRequestClusterRepository,
         AccessRequestCommunityOfExpertiseRepository,
         { provide: Neo4jService, useValue: mockNeo4jService },
-        { provide: SecurityService, useValue: { userHasAccess: vi.fn() } },
+        {
+          provide: SecurityService,
+          useValue: {
+            recordAccess: ({ label }: { label: string }) => `/*rbac:${label}*/ true`,
+            recordAccessApplies: () => false,
+            userHasAccess: vi.fn(),
+          },
+        },
         { provide: ClsService, useValue: { get: vi.fn((key: string) => cls[key]) } },
       ],
     }).compile();
@@ -80,10 +87,10 @@ describe("AccessRequestRepository", () => {
       expect(query).toContain("MATCH (company:Company {id: $companyId})");
       expect(query).not.toContain("(target)-[:BELONGS_TO]->(company)");
       expect(query).toMatch(
-        /MATCH \(cluster:Cluster\)\s*WHERE \$companyId IS NULL\s*OR EXISTS \{\s*MATCH \(cluster\)-\[:BELONGS_TO\]-\(company\)\s*\}/,
+        /MATCH \(cluster:Cluster\)\s*WHERE \(\$companyId IS NULL\s*OR EXISTS \{\s*MATCH \(cluster\)-\[:BELONGS_TO\]-\(company\)\s*\}/,
       );
       expect(query).toMatch(
-        /MATCH \(communityOfExpertise:CommunityOfExpertise\)\s*WHERE \$companyId IS NULL\s*OR EXISTS \{\s*MATCH \(communityOfExpertise\)-\[:BELONGS_TO\]-\(company\)\s*\}/,
+        /MATCH \(communityOfExpertise:CommunityOfExpertise\)\s*WHERE \(\$companyId IS NULL\s*OR EXISTS \{\s*MATCH \(communityOfExpertise\)-\[:BELONGS_TO\]-\(company\)\s*\}/,
       );
     });
 

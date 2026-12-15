@@ -6,7 +6,7 @@ import { ClusterService } from "./cluster.service";
 import { ClusterRepository } from "../repositories/cluster.repository";
 import { Cluster, ClusterDescriptor } from "../entities/cluster";
 import { AccessCypher } from "../../access/access.cypher";
-import { AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
+import { AbstractService, AuditService, JsonApiService, Company } from "@carlonicora/nestjs-neo4jsonapi";
 
 describe("ClusterService", () => {
   let service: ClusterService;
@@ -895,6 +895,42 @@ describe("ClusterService", () => {
         ForbiddenException,
       );
       expect(repository.deleteUserEdge).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("patchFromDTO", () => {
+    let patchSpy: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      patchSpy = vi.spyOn(AbstractService.prototype, "patchFromDTO").mockResolvedValue(MOCK_JSONAPI_RESPONSE as any);
+      repository.findById.mockResolvedValue(MOCK_CLUSTER);
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it("refuses a PATCH by a user the PUT check refuses", async () => {
+      repository.userCan.mockResolvedValue(false);
+
+      await expect(
+        service.patchFromDTO({ data: { id: TEST_IDS.clusterId, type: "clusters", attributes: { name: "x" } } }),
+      ).rejects.toThrow(ForbiddenException);
+      expect(patchSpy).not.toHaveBeenCalled();
+    });
+
+    it("refuses moving the Global cluster", async () => {
+      repository.isGlobal.mockResolvedValue(true);
+
+      await expect(
+        service.patchFromDTO({
+          data: {
+            id: TEST_IDS.clusterId,
+            type: "clusters",
+            attributes: {},
+            relationships: { parent: { data: { id: "cluster0-0002-4000-a000-0000000000002", type: "clusters" } } },
+          },
+        }),
+      ).rejects.toThrow(BadRequestException);
+      expect(patchSpy).not.toHaveBeenCalled();
     });
   });
 });

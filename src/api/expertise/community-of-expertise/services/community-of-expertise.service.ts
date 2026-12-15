@@ -43,7 +43,7 @@ export class CommunityOfExpertiseService extends AbstractService<
 
   // Inherited methods:
   // - find, findById, create, put, patch, delete
-  // - createFromDTO, putFromDTO, patchFromDTO
+  // - createFromDTO, putFromDTO
   // - findByRelated
 
   /** Every community of the company, unfiltered — the browse-and-request list. */
@@ -138,6 +138,39 @@ export class CommunityOfExpertiseService extends AbstractService<
 
     params.data.attributes = preserveTranslations(params.data.attributes, current);
     return super.putFromDTO(params);
+  }
+
+  /** PATCH mirrors PUT; the cluster, parent and image checks act only when the body carries those keys. */
+  async patchFromDTO(params: { data: JsonApiDTOData }): Promise<JsonApiSingleDocument> {
+    const id = params.data.id;
+    await this.assertManaged({ id });
+
+    const current = await this.communityOfExpertiseRepository.findById({ id });
+
+    const newClusterId = this.relationshipId(params.data, "cluster");
+    if (
+      newClusterId &&
+      newClusterId !== current?.cluster?.id &&
+      !(await this.communityOfExpertiseRepository.clusterManaged({ clusterId: newClusterId }))
+    )
+      throw new ForbiddenException();
+
+    const parentId = this.relationshipId(params.data, "parent");
+    if (parentId) {
+      const clusterId = newClusterId ?? current?.cluster?.id;
+      if (!clusterId) throw new BadRequestException("A community must be inside a cluster");
+      if (!(await this.communityOfExpertiseRepository.parentInChain({ clusterId, parentId })))
+        throw new BadRequestException("The parent community must sit in the cluster chain");
+    }
+
+    if (params.data.attributes && "image" in params.data.attributes)
+      await this.s3ClientKeys.assertClientKey({
+        key: params.data.attributes.image,
+        folder: KNOWLEDGE_S3_FOLDERS.communitiesOfExpertise,
+      });
+
+    params.data.attributes = preserveTranslations(params.data.attributes, current);
+    return super.patchFromDTO(params);
   }
 
   async delete(params: { id: string }): Promise<void> {

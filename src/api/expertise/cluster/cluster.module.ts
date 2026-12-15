@@ -11,10 +11,17 @@ import { ClusterService } from "./services/cluster.service";
   imports: [AuditModule, GraphModule],
 })
 export class ClusterModule implements OnModuleInit {
-  constructor(private readonly graphRegistry: GraphDescriptorRegistry) {}
+  constructor(
+    private readonly graphRegistry: GraphDescriptorRegistry,
+    private readonly clusterService: ClusterService,
+  ) {}
 
   onModuleInit() {
     modelRegistry.register(ClusterDescriptor.model);
-    this.graphRegistry.register({ descriptor: ClusterDescriptor, moduleId: KNOWLEDGE_MODULE_IDS.Cluster });
+    this.graphRegistry.register({
+      descriptor: ClusterDescriptor,
+      moduleId: KNOWLEDGE_MODULE_IDS.Cluster,
+      service: this.clusterService,
+    });
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@carlonicora/nja-knowledge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Content (articles, discussions, discussion replies, documents) and expertise (clusters, communities of expertise, taxonomies, skills) for nestjs-neo4jsonapi + nextjs-jsonapi apps, plugged in by configuration",
   "author": "Carlo Nicora",
   "license": "GPL-3.0-or-later",
